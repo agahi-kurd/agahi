@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ئاگاهی | کتێبخانەی ئاینی</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Amiri+Quran&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#07111d;--bg2:#0a1825;--card:#101f2e;--card2:#14283a;
+ --ink:#f2f0e8;--mute:#a9b7c4;--main:#e5c477;--gold:#cda95d;
+ --line:rgba(229,196,119,.24);--green:#2b7963;--danger:#d97878;
+ color-scheme:dark
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.9 Vazirmatn,sans-serif;
+ background:radial-gradient(ellipse at 50% -12%,rgba(65,111,113,.22),transparent 48%),
+ linear-gradient(180deg,#081521 0%,var(--bg) 48%,#050d16 100%);min-height:100vh}
+button,select,input,textarea{font:inherit;color:var(--ink);background:#14283a;border:1px solid var(--line);border-radius:13px;padding:10px 14px}
+button{cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+button:hover{background:#1b3548;border-color:var(--gold)}
+button:active{transform:scale(.98)}
+button[aria-pressed=true]{background:var(--gold);color:#14202a;border-color:var(--gold);font-weight:700}
+a{color:var(--main)}
+header{max-width:900px;margin:auto;padding:22px 20px 8px;text-align:center}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:850px;margin:0 auto 18px}
+.brand{display:flex;align-items:center;gap:10px;text-align:start}
+.brandmark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:15px;color:var(--gold);background:linear-gradient(145deg,#19364a,#0d1c2b);font-size:1.35rem}
+.brandname{font:700 1.55rem/1.3 Amiri,serif;color:var(--main)}
+.brandtag{font-size:.72rem;color:var(--mute)}
+#language{width:auto;min-width:112px;margin:0;padding:8px 10px}
+header .bism{font:1.35rem/2.2 "Amiri Quran",serif;color:#e9d7a9;opacity:.95}
+h1{user-select:none;color:#f1d48d;font:700 2.65rem/1.45 Amiri,serif;margin:2px 0}
+.header-sub{color:var(--mute);font-size:.92rem;margin:0 auto 14px}
+header::after{content:"۞";display:block;color:var(--gold);opacity:.6;margin:8px 0 0;font-size:1.2rem}
+main{max-width:900px;margin:auto;padding:16px 20px 112px}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:24px 22px;margin:8px 0 24px;
+ background:radial-gradient(circle at 85% 15%,rgba(205,169,93,.16),transparent 34%),linear-gradient(135deg,#142c3b,#0c1b2a 70%)}
+.hero:after{content:"۞";position:absolute;left:18px;bottom:-40px;font:8rem Amiri;color:rgba(229,196,119,.07)}
+.hero-kicker{color:var(--gold);font-size:.82rem;font-weight:700}
+.hero h2{font:700 1.8rem/1.6 Amiri,serif;color:#f4dfad;margin:4px 0}
+.hero p{color:#c0cbd1;margin:0;max-width:580px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.primary{background:var(--gold)!important;color:#152330!important;border-color:var(--gold)!important;font-weight:700}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.section-heading h2{font:700 1.35rem Amiri,serif;color:var(--main);margin:0}
+nav.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;
+ padding:9px max(8px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));
+ background:rgba(6,17,28,.94);border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+nav.bottom-nav button{flex:1;max-width:150px;background:transparent;border:1px solid transparent;border-radius:13px;color:var(--mute);padding:7px 5px;font-size:.78rem;line-height:1.5}
+nav.bottom-nav button:before{display:block;font-size:1.15rem;margin-bottom:1px}
+nav.bottom-nav button[data-t=quran]:before{content:"۞"}
+nav.bottom-nav button[data-t=dua]:before{content:"♡"}
+nav.bottom-nav button[data-t=zikr]:before{content:"◉"}
+nav.bottom-nav button[data-t=posts]:before{content:"▤"}
+nav.bottom-nav button[data-t=books]:before{content:"▣"}
+nav.bottom-nav button[data-t=questions]:before{content:"؟"}
+nav.bottom-nav button[data-t=notes]:before{content:"✎"}
+nav.bottom-nav button[data-t=admin]:before{content:"♙"}
+nav.bottom-nav button[aria-pressed=true]{background:#1a3444;color:var(--main);border-color:var(--line)}
+section{animation:fadein .22s ease}
+@keyframes fadein{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+input,textarea,select{display:block;width:100%;margin:8px 0}
+textarea{min-height:130px}
+.aya{padding:27px 14px;margin:12px 0;text-align:center;border:1px solid rgba(229,196,119,.16);border-radius:18px;background:rgba(16,31,46,.68)}
+.item{padding:22px 18px;margin:12px 0;border:1px solid rgba(229,196,119,.16);border-radius:18px;background:rgba(16,31,46,.68)}
+.item h3{font:700 1.5rem/1.7 Amiri,serif;color:var(--main);margin:0 0 8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.acts a.btn{text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:9px 14px;color:var(--ink);background:#14283a}
+.acts .primary{background:var(--gold);color:#152330;border-color:var(--gold)}
+.ar{font:1.85rem/2.7 "Amiri Quran",serif;color:#f0d486;border-bottom:1px solid var(--line);margin-bottom:10px;padding-bottom:8px}
+.note{color:var(--mute);font-size:.85rem}
+.ref{display:inline-block;color:var(--gold);font-weight:700;border:1px solid var(--line);border-radius:20px;padding:0 14px;margin:4px}
+.ref::before,.ref::after{content:" ۞ "}
+#count{display:block;width:190px;height:190px;border-radius:50%;margin:24px auto;font-size:3.5rem;
+ background:radial-gradient(circle,#1c4b54,#0b1d2b);border:8px double var(--gold);color:#f0d486;box-shadow:0 12px 35px #0005}
+.center{text-align:center}.pre{white-space:pre-wrap}[hidden]{display:none!important}
+#admin{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+#admin button{margin:5px 3px}
+#reader{position:fixed;inset:0;z-index:50;background:#04101b;overflow:auto}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 14px;background:#081827f2;border-bottom:1px solid var(--line)}
+#rtitle{flex:1;min-width:0;font-weight:700;color:var(--main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rpage{color:var(--mute);font-size:.9rem;white-space:nowrap}
+#rpages{position:relative;max-width:900px;margin:0 auto;padding:16px 10px 70px}
+.page{background:#fff;margin:0 0 14px;border-radius:4px;box-shadow:0 4px 18px #0007}
+.page canvas{display:block;width:100%;height:auto}
+@media(min-width:760px){main{padding-top:20px}.hero{padding:30px 32px}.hero h2{font-size:2.1rem}}
+@media(max-width:520px){
+ header{padding:15px 14px 4px}.topline{margin-bottom:12px}h1{font-size:2.25rem}
+ header .bism{font-size:1.1rem}.header-sub{font-size:.8rem}
+ main{padding:12px 14px 105px}.hero{padding:19px 17px;border-radius:19px}.hero h2{font-size:1.55rem}
+ .ar{font-size:1.55rem}.aya{padding:22px 10px}
+ nav.bottom-nav button{font-size:.69rem;padding:6px 2px}
+}
+html[dir=ltr] body{text-align:left}
+html[dir=ltr] .brand{text-align:left}
+html[dir=ltr] .hero:after{left:auto;right:18px}
+</style>
+</head>
+<body>
+<header>
+<div class="topline">
+  <div class="brand"><div class="brandmark">۞</div><div><div class="brandname">AGAHI</div><div class="brandtag" data-i18n="tagline">کتێبخانە و هاوڕێی ڕۆحی</div></div></div>
+  <select id="language" aria-label="Language">
+    <option value="ckb">کوردی</option><option value="ar">العربية</option><option value="en">English</option>
+  </select>
+</div>
+<div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<h1>ئاگاهی</h1>
+<p class="header-sub" data-i18n="subtitle">شوێنێک بۆ خوێندنەوە، بیرکردنەوە و نزیکبوونەوە</p>
+</header>
+<nav class="bottom-nav" aria-label="Main navigation">
+<button data-t="quran" aria-pressed="true" data-i18n="quran">قورئان</button>
+<button data-t="dua" aria-pressed="false" data-i18n="dua">دوعا</button>
+<button data-t="zikr" aria-pressed="false" data-i18n="zikr">تەسبیح</button>
+<button data-t="posts" aria-pressed="false" data-i18n="posts">بابەت</button>
+<button data-t="books" aria-pressed="false" data-i18n="books">کتێبخانە</button>
+<button data-t="questions" aria-pressed="false">پرسیار و وەڵام</button>
+<button data-t="notes" aria-pressed="false">تێبینی</button>
+<button data-t="admin" aria-pressed="false" hidden data-i18n="account">هەژمار</button>
+</nav>
+<main>
+<div class="hero">
+  <div class="hero-kicker" data-i18n="welcome">بەخێربێیت بۆ ئاگاهی</div>
+  <h2 data-i18n="heroTitle">دڵت بە زانست ڕووناک بکەرەوە</h2>
+  <p data-i18n="heroText">قورئان بخوێنەوە، دوعا فێربە، زیکر بکە و لە کتێبخانەکەمان سوود وەربگرە.</p>
+  <div class="hero-actions"><button class="primary" id="heroQuran" data-i18n="readQuran">دەستپێکردنی خوێندنەوە</button><button id="heroDua" data-i18n="dailyDua">دوعاکان</button></div>
+</div>
+<section id="quran">
+<select id="sura" aria-label="سوورەت"></select>
+<div id="ayat"></div>
+</section>
+<section id="dua" hidden><div class="section-heading"><h2 data-i18n="duaTitle">دوعاکانی قورئان</h2></div><div id="duas"></div><div id="duaList"></div></section>
+<section id="zikr" hidden class="center"><div class="section-heading"><h2 data-i18n="zikrTitle">تەسبیح و زیکر</h2></div>
+<select id="word"><option>سُبْحَانَ اللَّه</option><option>الْحَمْدُ لِلَّه</option><option>اللَّهُ أَكْبَر</option><option>أَسْتَغْفِرُ اللَّه</option></select>
+<button id="count">0</button>
+<button id="reset">سفرکردنەوە</button>
+<div id="zikrList"></div>
+</section>
+<section id="posts" hidden><div class="section-heading"><h2 data-i18n="postsTitle">بابەتەکان</h2></div><div id="postList"></div></section>
+<section id="books" hidden><div class="section-heading"><h2 data-i18n="booksTitle">کتێبخانە</h2></div><div id="bookList"></div></section>
+<section id="questions" hidden><div class="section-heading"><h2>پرسیار و وەڵامی ئاینی</h2></div><p class="note">پرسیارەکان بەپێی بابەت ڕێکخراون. بۆ حوکمی تایبەتی، سەرچاوە و مەرجەکان بخوێنەوە و لە زانای متمانەپێکراو بپرسە.</p><select id="questionCategory"><option value="all">هەموو بابەتەکان</option><option>عەقیدە</option><option>نوێژ</option><option>ڕۆژوو</option><option>زەکات و حەج</option><option>قورئان و تەفسیری</option><option>حەدیس و سوننەت</option><option>ئەخلاق و ژیانی ڕۆژانە</option><option>مێژووی ئیسلام</option></select><div id="questionList"></div></section>
+<section id="notes" hidden><div class="section-heading"><h2>تێبینییەکان</h2></div><div id="noteList"></div></section>
+<section id="admin" hidden>
+<button id="login">چوونەژوورەوە بە Google</button>
+<div id="form" hidden>
+<select id="type" aria-label="جۆر"><option value="posts">بابەت</option><option value="duas">دوعا</option><option value="zikr">زیکر (تەسبیح)</option><option value="books">کتێب (کتێبخانە)</option><option value="questions">پرسیار و وەڵامی ئاینی</option><option value="notes">تێبینی</option></select>
+<input id="category" placeholder="بابەت / جۆر (بۆ پرسیار و وەڵام)">
+<input id="title" placeholder="ناونیشان">
+<textarea id="text" rows="6" placeholder="دەقی بابەت، وەڵامی پرسیار، یان تێبینی"></textarea>
+<label id="fileRow" hidden>فایلی PDF (تا 10MB)<input id="file" type="file" accept="application/pdf"></label>
+<input id="link" dir="ltr" placeholder="https://  (بەستەری کتێب)">
+<button id="save">بڵاوکردنەوە</button>
+</div>
+<p id="msg" class="note"></p>
+</section>
+</main>
+<div id="reader" hidden>
+<div class="rbar"><button id="rclose">داخستن</button><span id="rtitle"></span><span id="rpage"></span></div>
+<div id="rpages"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const API='https://quranenc.com/api/v1/translation/';
+async function get(u){const r=await fetch(u);if(!r.ok)throw 0;return r.json()}
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const card=a=>`<div class="aya"><div class="ar">${esc(a.arabic_text)}</div><span class="ref">${a.sura}:${a.aya}</span><div>${esc(a.translation)}</div><div class="note">${esc(a.footnotes)}</div></div>`;
+const fail='<p class="aya">نەتوانرا دەقەکە بهێنرێت. ئینتەرنێتەکەت بپشکنە و لاپەڕەکە نوێ بکەرەوە.</p>';
+const sel=$('#sura');
+for(let i=1;i<=114;i++)sel.add(new Option('سوورەتی '+i,i));
+get('https://api.alquran.cloud/v1/surah').then(j=>j.data.forEach((s,i)=>sel.options[i].text=(i+1)+'. '+s.name)).catch(()=>{});
+let want;
+async function load(){
+  const n=want=sel.value;$('#ayat').innerHTML='<p class="center">چاوەڕێ بکە…</p>';
+  try{const j=await get(API+'sura/kurdish_bamoki/'+n);if(n===want)$('#ayat').innerHTML=j.result.map(card).join('')}
+  catch(e){if(n===want)$('#ayat').innerHTML=fail}
+}
+sel.onchange=load;load();
+let duasDone=false;
+async function duas(){
+  if(duasDone)return;duasDone=true;
+  try{const list=await Promise.all(['2/201','3/8','17/24','20/114','25/74'].map(x=>get(API+'aya/kurdish_bamoki/'+x)));
+  $('#duas').innerHTML=list.map(j=>card(j.result)).join('')}
+  catch(e){duasDone=false;$('#duas').innerHTML=fail}
+}
+const dictionaries={
+ ckb:{tagline:'کتێبخانە و هاوڕێی ڕۆحی',subtitle:'شوێنێک بۆ خوێندنەوە، بیرکردنەوە و نزیکبوونەوە',welcome:'بەخێربێیت بۆ ئاگاهی',heroTitle:'دڵت بە زانست ڕووناک بکەرەوە',heroText:'قورئان بخوێنەوە، دوعا فێربە، زیکر بکە و لە کتێبخانەکەمان سوود وەربگرە.',readQuran:'دەستپێکردنی خوێندنەوە',dailyDua:'دوعاکان',quran:'قورئان',dua:'دوعا',zikr:'تەسبیح',posts:'بابەت',books:'کتێبخانە',account:'هەژمار',quranTitle:'قورئانی پیرۆز',quranHint:'خوێندنەوە و وەرگێڕان',duaTitle:'دوعاکانی قورئان',zikrTitle:'تەسبیح و زیکر',postsTitle:'بابەتەکان',booksTitle:'کتێبخانە'},
+ ar:{tagline:'مكتبة ورفيق للروح',subtitle:'مساحة للقراءة والتأمل والتقرب',welcome:'أهلاً بك في آگاهي',heroTitle:'أنر قلبك بالمعرفة',heroText:'اقرأ القرآن، وتعلّم الأدعية، واذكر الله، واستفد من مكتبتنا.',readQuran:'ابدأ القراءة',dailyDua:'الأدعية',quran:'القرآن',dua:'الدعاء',zikr:'التسبيح',posts:'المقالات',books:'المكتبة',account:'حسابي',quranTitle:'القرآن الكريم',quranHint:'القراءة والترجمة',duaTitle:'أدعية من القرآن',zikrTitle:'التسبيح والذكر',postsTitle:'المقالات',booksTitle:'المكتبة'},
+ en:{tagline:'A library and companion for the soul',subtitle:'A place for reading, reflection, and connection',welcome:'Welcome to Agahi',heroTitle:'Illuminate your heart with knowledge',heroText:'Read the Quran, explore duas, remember Allah, and discover our library.',readQuran:'Start reading',dailyDua:'Daily duas',quran:'Quran',dua:'Dua',zikr:'Tasbih',posts:'Articles',books:'Library',account:'Account',quranTitle:'The Holy Quran',quranHint:'Reading and translation',duaTitle:'Quranic duas',zikrTitle:'Tasbih and remembrance',postsTitle:'Articles',booksTitle:'Library'}
+};
+function setLanguage(code){
+ const d=dictionaries[code]||dictionaries.ckb;
+ document.documentElement.lang=code;document.documentElement.dir=code==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
+ $('#language').value=code;
+ try{localStorage.setItem('agahi-language',code)}catch(e){}
+}
+$('#language').onchange=e=>setLanguage(e.target.value);
+try{setLanguage(localStorage.getItem('agahi-language')||'ckb')}catch(e){setLanguage('ckb')}
+document.querySelectorAll('nav.bottom-nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.bottom-nav button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$('#'+x.dataset.t).hidden=x!==b});
+  if(b.dataset.t==='dua')duas();
+});
+function openSection(name){const b=document.querySelector('nav.bottom-nav [data-t="'+name+'"]');if(b)b.click()}
+$('#heroQuran').onclick=()=>openSection('quran');
+$('#heroDua').onclick=()=>openSection('dua');
+let taps=0,timer;
+$('h1').onclick=()=>{clearTimeout(timer);timer=setTimeout(()=>taps=0,1500);if(++taps===5){taps=0;$('[data-t=admin]').click()}};
+let c=0;const show=()=>$('#count').textContent=c;
+$('#count').onclick=()=>{c++;show()};
+$('#reset').onclick=$('#word').onchange=()=>{c=0;show()};
+</script>
+<script type="module">
+// زانیاری پرۆژەی Firebase لێرە دابنێ
+const config={apiKey:"AIzaSyBtskxtsrfbDax3bttca-UinhTUmPR7eM4",authDomain:"agahi-41031.firebaseapp.com",projectId:"agahi-41031",appId:"1:662905870160:web:c7a3358a64a380f71b3e55"};
+const $=s=>document.querySelector(s);
+const empty=t=>{for(const id of ['#postList','#bookList','#duaList','#zikrList','#questionList','#noteList'])$(id).textContent=t};
+let editing=null;
+let pdfjs,rtoken=0;
+async function getPdfjs(){
+  if(pdfjs)return pdfjs;
+  const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  await new Promise((ok,no)=>{const s=document.createElement('script');s.src=base+'pdf.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.js';
+  return pdfjs=window.pdfjsLib;
+}
+function closeReader(){rtoken++;$('#reader').hidden=true;$('#rpages').textContent='';document.body.style.overflow=''}
+$('#rclose').onclick=closeReader;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#reader').hidden)closeReader()});
+async function openReader(title,parts){
+  const R=$('#reader'),P=$('#rpages'),token=++rtoken;
+  $('#rtitle').textContent=title||'';$('#rpage').textContent='';
+  P.innerHTML='<p class="center note">چاوەڕێ بکە…</p>';R.hidden=false;R.scrollTop=0;document.body.style.overflow='hidden';
+  try{
+    const lib=await getPdfjs();
+    const all=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+    const pdf=await lib.getDocument({data:all}).promise;
+    if(token!==rtoken)return;
+    const v1=(await pdf.getPage(1)).getViewport({scale:1}),ratio=v1.height/v1.width;
+    P.textContent='';
+    const render=async el=>{
+      if(token!==rtoken)return;
+      const pg=await pdf.getPage(+el.dataset.n),b=pg.getViewport({scale:1});
+      const vp=pg.getViewport({scale:el.clientWidth/b.width*Math.min(devicePixelRatio||1,2)});
+      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+      await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      if(token!==rtoken)return;
+      el.style.minHeight='';el.append(cv);
+    };
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);render(e.target)}}),{root:R,rootMargin:'900px 0px'});
+    for(let i=1;i<=pdf.numPages;i++){
+      const el=document.createElement('div');el.className='page';el.dataset.n=i;
+      el.style.minHeight=P.clientWidth*ratio+'px';P.append(el);io.observe(el);
+    }
+    const mark=()=>{const y=R.scrollTop+R.clientHeight/3-P.offsetTop;let n=1;
+      for(const c of P.children)if(c.offsetTop<=y)n=+c.dataset.n;
+      $('#rpage').textContent=n+' / '+pdf.numPages};
+    R.onscroll=mark;mark();
+  }catch{if(token===rtoken)P.innerHTML='<p class="center">نەتوانرا PDFـەکە بکرێتەوە. دەتوانیت دایبگریت.</p>'}
+}
+const BOXES={posts:'#postList',duas:'#duaList',zikr:'#zikrList',books:'#bookList',questions:'#questionList',notes:'#noteList'};
+const CHUNK=700*1024;
+const fileRow=()=>$('#fileRow').hidden=$('#type').value!=='books';
+$('#type').onchange=fileRow;
+$('#questionCategory').onchange=()=>list('questions',$('#questionList'));
+if(!config.apiKey){empty('بەم زووانە');$('#login').disabled=true;$('#msg').textContent='سەرەتا Firebase ببەستەوە.'}
+else try{
+const v='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const [{initializeApp},A,F]=await Promise.all([import(v+'app.js'),import(v+'auth.js'),import(v+'firestore.js')]);
+const app=initializeApp(config),auth=A.getAuth(app),db=F.getFirestore(app);
+// خاوەنەکەی سایت: ئیمەیڵی Google ـەکەت لێرە دابنێ.
+const OWNER_EMAIL='neazxadm@gmail.com';
+let user;
+async function list(type,box){
+  const q=await F.getDocs(F.query(F.collection(db,type),F.orderBy('at','desc')));
+  box.textContent=q.empty&&['posts','books','questions','notes'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
+  if(type==='zikr'){document.querySelectorAll('#word [data-x]').forEach(o=>o.remove());
+    q.forEach(d=>{const o=new Option(d.data().text||d.data().title);o.dataset.x=1;$('#word').add(o)})}
+  q.forEach(d=>{
+    const x=d.data();
+    if(type==='questions'&&$('#questionCategory').value!=='all'&&x.category!==$('#questionCategory').value)return;
+    const c=document.createElement('div');c.className='item';
+    const add=(tag,t,cls,to)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;(to||c).append(e);return e};
+    add('h3',type==='questions'?'پرسیار: '+x.title:x.title);
+    if(type==='questions'&&x.category)add('div','بابەت: '+x.category,'note');
+    if(x.text)add('div',type==='questions'?'وەڵام: '+x.text:' '+x.text,'pre');
+    const acts=document.createElement('div');acts.className='acts';c.append(acts);
+    if(/^https:\/\//.test(x.link)){const a=add('a','کردنەوەی کتێب','btn',acts);a.href=x.link;a.target='_blank';a.rel='noopener'}
+    if(x.parts){
+      let cache;
+      const fetchParts=async b=>{
+        if(cache)return cache;const out=[];
+        for(let i=0;i<x.parts;i++){b.textContent=`چاوەڕێ بکە… ${i+1}/${x.parts}`;
+          out.push((await F.getDoc(F.doc(db,'files',d.id+'_'+i))).data().b.toUint8Array())}
+        return cache=out;
+      };
+      const run=(label,cls,fn)=>{const b=add('button',label,cls,acts);b.onclick=async()=>{
+        b.disabled=true;
+        try{const parts=await fetchParts(b);b.textContent=label;fn(parts)}catch{b.textContent='سەرنەکەوت، دووبارە'}
+        b.disabled=false}};
+      run('خوێندنەوە لێرە','primary',parts=>openReader(x.title,parts));
+      run('داگرتنی PDF','',parts=>{
+        const u=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));
+        const a=document.createElement('a');a.href=u;a.download=(x.title||'book')+'.pdf';a.click();
+        setTimeout(()=>URL.revokeObjectURL(u),60000)});
+    }
+    if(user){
+      add('button','دەستکاری','',acts).onclick=()=>{
+        editing={id:d.id,type};
+        $('#type').value=type;$('#category').value=x.category||'';$('#title').value=x.title||'';
+        $('#text').value=x.text||'';$('#link').value=x.link||'';
+        $('#save').textContent='پاشەکەوتکردنی گۆڕانکاری';
+        $('#msg').textContent='ئێستا دەتوانیت بابەتەکە دەستکاری بکەیت.';
+        fileRow();$('#form').scrollIntoView({behavior:'smooth',block:'center'});
+      };
+      add('button','سڕینەوە','',acts).onclick=async e=>{
+        if(e.target.textContent==='سڕینەوە'){e.target.textContent='دڵنیام، بیسڕەوە';return}
+        try{for(let i=0;i<(x.parts||0);i++)await F.deleteDoc(F.doc(db,'files',d.id+'_'+i));await F.deleteDoc(d.ref);refresh()}catch{$('#msg').textContent='مۆڵەتت نییە.'}
+      };
+    }
+    box.append(c);
+  });
+}
+const refresh=()=>Promise.all(Object.entries(BOXES).map(([t,b])=>list(t,$(b)))).catch(()=>empty('نەتوانرا بهێنرێت'));
+$('#login').onclick=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(()=>$('#msg').textContent='چوونەژوورەوە سەرنەکەوت.');
+A.onAuthStateChanged(auth,async u=>{
+  const allowed=!!u&&!!OWNER_EMAIL&&String(u.email||'').toLowerCase()===OWNER_EMAIL.toLowerCase();
+  user=allowed?u:null;$('#form').hidden=!allowed;$('#login').hidden=allowed;
+  if(u&&!allowed){$('#msg').textContent=OWNER_EMAIL?'ئەم هەژمارە مۆڵەتی خاوەنی نییە.':'پێویستە ئیمەیڵی Googleی خاوەن لە OWNER_EMAIL دابنرێت.';await A.signOut(auth)}
+  refresh();
+});
+$('#save').onclick=async()=>{
+  const title=$('#title').value.trim();if(!title){$('#msg').textContent='ناونیشان بنووسە.';return}
+  const data={title,text:$('#text').value,category:$('#category').value.trim(),link:$('#link').value.trim(),at:Date.now()};
+  const type=editing?editing.type:$('#type').value;
+  const file=type==='books'?$('#file').files[0]:null;
+  if(file&&file.size>10*1024*1024){$('#msg').textContent='فایلەکە لە 10MB گەورەترە.';return}
+  $('#save').disabled=true;
+  try{
+    const ref=editing?F.doc(db,type,editing.id):F.doc(F.collection(db,type));
+    if(file){
+      const buf=new Uint8Array(await file.arrayBuffer());
+      data.parts=Math.ceil(buf.length/CHUNK);
+      for(let i=0;i<data.parts;i++){
+        $('#msg').textContent=`بارکردن… ${i+1}/${data.parts}`;
+        await F.setDoc(F.doc(db,'files',ref.id+'_'+i),{b:F.Bytes.fromUint8Array(buf.slice(i*CHUNK,(i+1)*CHUNK))});
+      }
+    }
+    if(editing){await F.updateDoc(ref,data);editing=null;$('#msg').textContent='گۆڕانکارییەکان پاشەکەوت کران.'}
+    else{await F.setDoc(ref,data);$('#msg').textContent='بڵاوکرایەوە.'}
+    $('#file').value='';
+    for(const i of ['#category','#title','#text','#link'])$(i).value='';
+    $('#save').textContent='بڵاوکردنەوە';refresh();
+  }catch{$('#msg').textContent='مۆڵەتت نییە؛ ڕێکخستنی Firebase بپشکنە.'}
+  $('#save').disabled=false;
+};
+}catch{empty('نەتوانرا بهێنرێت')}
+</script>
+</body>
+</html>
