@@ -264,6 +264,8 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 .fold[open]>summary::after{transform:translateY(-50%) rotate(180deg)}
 .fold h3{margin:4px 0}
 .foldbody{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(224,184,92,.35)}
+.aplayer{margin-top:8px;display:flex;gap:10px;align-items:center}
+.aplayer audio{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -340,8 +342,9 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <button id="reset">سفرکردنەوە</button>
 <div id="zikrList"></div>
 </section>
-<section id="posts" hidden><div class="seg" id="pv"><button data-v="posts" aria-pressed="true">بابەتەکان</button><button data-v="sharh" aria-pressed="false">شەرحی کتێب</button></div>
+<section id="posts" hidden><div class="seg" id="pv"><button data-v="posts" aria-pressed="true">بابەتەکان</button><button data-v="sharh" aria-pressed="false">شەرحی کتێب</button><button data-v="audio" aria-pressed="false">کتێبی دەنگی</button></div>
 <div id="postsBox"><div class="section-heading"><h2 data-i18n="postsTitle">بابەتەکان</h2></div><div id="postList"></div></div>
+<div id="audioBox" hidden><div class="section-heading"><h2>کتێبی دەنگی</h2></div><div id="audioList"></div></div>
 <div id="sharhBox" hidden><div class="section-heading"><h2>شەرحی کتێب</h2></div><div id="sharhList"></div></div></section>
 <section id="books" hidden><div class="section-heading"><h2 data-i18n="booksTitle">کتێبخانە</h2></div><div id="bookList"></div></section>
 <section id="questions" hidden><div class="section-heading"><h2>پرسیار و وەڵام</h2></div><div id="questionList"></div></section>
@@ -353,7 +356,7 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <h3 id="formHeading">زیادکردنی ناوەڕۆک</h3>
 <label for="type">بەشی زیادکردن</label>
 <select id="type" aria-label="بەشی زیادکردن">
-<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option>
+<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option>
 <option value="duas">دوعا</option>
 <option value="zikr">زیکر (تەسبیح)</option>
 <option value="books">کتێبخانە</option>
@@ -366,7 +369,7 @@ mark{background:rgba(224,184,92,.32);color:#fff;border-radius:4px;padding:0 2px}
 <hr class="admin-divider">
 <h3>بەڕێوەبردنی بابەتەکان</h3>
 <select id="manageType" aria-label="بەشی بەڕێوەبردن">
-<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="duas">دوعا</option>
+<option value="posts">بابەت</option><option value="sharh">شەرحی کتێب</option><option value="audio">کتێبی دەنگی</option><option value="duas">دوعا</option>
 <option value="zikr">زیکر</option><option value="books">کتێبخانە</option>
 <option value="questions">پرسیار و وەڵام</option><option value="notes">تێبینی</option>
 </select>
@@ -439,7 +442,7 @@ $('#language').onchange=e=>setLanguage(e.target.value);
 try{setLanguage(localStorage.getItem('agahi-language')||'ckb')}catch(e){setLanguage('ckb')}
 document.querySelectorAll('#pv button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#pv button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  $('#postsBox').hidden=b.dataset.v!=='posts';$('#sharhBox').hidden=b.dataset.v!=='sharh'});
+  $('#postsBox').hidden=b.dataset.v!=='posts';$('#sharhBox').hidden=b.dataset.v!=='sharh';$('#audioBox').hidden=b.dataset.v!=='audio'});
 const CITIES=[['هەولێر',36.19,44.01],['سلێمانی',35.56,45.43],['دهۆک',36.87,42.95],['کەرکووک',35.47,44.39],['هەڵەبجە',35.18,45.99],['زاخۆ',37.14,42.69],['ڕانیە',36.25,44.88],['کۆیە',36.08,44.63],['چەمچەماڵ',35.53,44.83],['سۆران',36.65,44.54],['ئاکرێ',36.74,43.89],['شەقڵاوە',36.40,44.33],['مەخمور',35.78,43.58],['ئامێدی',37.09,43.49],['کەلار',34.63,45.32],['دەربەندیخان',35.11,45.70],['پێنجوێن',35.62,46.01],['خانەقین',34.35,45.38],['بەغدا',33.31,44.37],['موسڵ',36.34,43.13],['بەسرە',30.51,47.78]];
 const PN=[['Fajr','بەیانی'],['Sunrise','خۆرهەڵات'],['Dhuhr','نیوەڕۆ'],['Asr','عەسر'],['Maghrib','مەغریب'],['Isha','عیشا']];
 let pt=null,pcity=0;try{pcity=+localStorage.getItem('pcity')||0}catch(e){}
@@ -558,7 +561,7 @@ async function openReader(title,parts){
     R.onscroll=mark;mark();
   }catch{if(token===rtoken)P.innerHTML='<p class="center">نەتوانرا PDFـەکە بکرێتەوە. دەتوانیت دایبگریت.</p>'}
 }
-const BOXES={posts:'#postList',sharh:'#sharhList',duas:'#duaList',zikr:'#zikrList',books:'#bookList',questions:'#questionList',notes:'#noteList'};
+const BOXES={posts:'#postList',sharh:'#sharhList',audio:'#audioList',duas:'#duaList',zikr:'#zikrList',books:'#bookList',questions:'#questionList',notes:'#noteList'};
 const CHUNK=700*1024;
 const OWNER_EMAIL='neazxadm@gmail.com';
 const categories=['عەقیدە','نوێژ','ڕۆژوو','زەکات و حەج','قورئان و تەفسیری','حەدیس و سوننەت','ئەخلاق و ژیانی ڕۆژانە','مێژووی ئیسلام'];
@@ -568,6 +571,7 @@ const SCHEMA={
  zikr:{t:'ناوی زیکر',f:[['arabic','دەقی زیکر (عەرەبی)','in'],['text','واتا / فەزڵی زیکر','ta',3],['count','ژمارەی پێشنیارکراو','num']]},
  books:{t:'ناوی کتێب',f:[['author','نووسەر','in'],['category','بابەتی کتێب','sel'],['text','کورتەی کتێب','ta',4],['link','بەستەری کتێب (ئەگەر PDF نییە)','url']]},
  sharh:{t:'ناوی کتێب (شەرح)',f:[['author','نووسەری کتێب','in'],['teacher','شارەحەکە / مامۆستا','in'],['text','کورتەی شەرحەکە','ta',4],['link','بەستەری کتێب (ئەگەر PDF نییە)','url'],['lessons','وانەکان: هەر دێڕێک «ناو | بەستەر»، بۆ بەش: # ناوی بەش','ta',9]]},
+ audio:{t:'ناوی کتێبی دەنگی',f:[['author','نووسەر','in'],['teacher','خوێنەرەوە / گێڕەرەوە','in'],['text','کورتەیەک دەربارەی کتێبەکە','ta',3],['tracks','بەشەکان: هەر دێڕێک «ناوی بەش | بەستەری دەنگ»، بۆ کۆمەڵە: # ناو','ta',9]]},
  notes:{t:'ناونیشانی تێبینی',f:[['text','دەقی تێبینی','ta',5]]}
 };
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);return m&&m[1]};
@@ -678,6 +682,35 @@ function body(type,x,add,c,adm){
       }});
     return;
   }
+  if(type==='audio'){
+    const ok=u=>/^(https:\/\/|audio\/)/.test(u),L=(x.tracks||'').split('\n').map(l=>l.trim()).filter(Boolean),cnt=L.filter(l=>l[0]!=='#'&&ok((l.split('|')[1]||l).trim())).length;
+    const d=document.createElement('details');d.className='fold';c.append(d);
+    const sm=document.createElement('summary');d.append(sm);
+    const m=[x.author,x.teacher&&'خوێنەرەوە: '+x.teacher].filter(Boolean).join(' · ');
+    if(m)add('div',m,'chip',sm);add('h3','🎧 '+x.title,'',sm);if(cnt)add('div',cnt+' بەش','note',sm);
+    const bd=document.createElement('div');bd.className='foldbody';d.append(bd);
+    if(x.text)add('div',x.text,'pre',bd);
+    const rows=[];
+    L.forEach((l,i)=>{if(l[0]==='#'){add('div',l.replace(/^#+\s*/,''),'part',bd);return}
+      const p=l.includes('|')?l.split('|').map(t=>t.trim()):['بەشی '+(i+1),l],u=p[1]||'';if(!ok(u))return;
+      const row=document.createElement('div');row.className='lesson';bd.append(row);
+      const b=add('button','▶ '+p[0],'lbtn',row),box=document.createElement('div');row.append(box);rows.push({b,box,u,key:'ab:'+x.title+':'+u})});
+    const opn=k=>{
+      rows.forEach((r,j)=>{if(j!==k){r.box.textContent='';r.box.className='';r.b.classList.remove('on')}});
+      const r=rows[k];if(r.box.firstChild){r.box.textContent='';r.box.className='';r.b.classList.remove('on');return}
+      r.b.classList.add('on');const ys=ytSrc(r.u);
+      if(ys){r.box.className='player';const f=document.createElement('iframe');f.src=ys;f.allow='encrypted-media;picture-in-picture;fullscreen';f.allowFullscreen=true;f.loading='lazy';r.box.append(f);return}
+      const a=document.createElement('audio');a.controls=true;a.preload='metadata';a.src=r.u;
+      try{const t=+localStorage.getItem(r.key)||0;if(t>5)a.addEventListener('loadedmetadata',()=>{a.currentTime=t},{once:true})}catch(e){}
+      let last=0;a.ontimeupdate=()=>{if(Math.abs(a.currentTime-last)>5){last=a.currentTime;try{localStorage.setItem(r.key,Math.floor(a.currentTime))}catch(e){}}};
+      a.onended=()=>{try{localStorage.removeItem(r.key)}catch(e){}if(k+1<rows.length)opn(k+1)};
+      const S=[1,1.25,1.5,2];let si=0;const sp=document.createElement('button');sp.className='pill sm';sp.textContent='1×';
+      sp.onclick=()=>{si=(si+1)%S.length;a.playbackRate=S[si];sp.textContent=S[si]+'×'};
+      r.box.className='aplayer';r.box.append(a,sp);a.play().catch(()=>{});
+    };
+    rows.forEach((r,k)=>r.b.onclick=()=>opn(k));
+    return;
+  }
   const meta=[x.category,x.author].filter(Boolean).join(' · ');
   if(meta)add('div',meta,type==='posts'?'chip':'note');
   add('h3',x.title);
@@ -696,7 +729,7 @@ const OWNER_EMAIL='neazxadm@gmail.com';
 let user;
 async function list(type,box,adminMode=false){
   box.textContent='';const q=await F.getDocs(F.query(F.collection(db,type),F.orderBy('at','desc')));
-  box.textContent=q.empty&&['posts','books','questions','notes','sharh'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
+  box.textContent=q.empty&&['posts','books','questions','notes','sharh','audio'].includes(type)?'هێشتا هیچ زیاد نەکراوە':'';
   if(type==='questions'&&!adminMode){const all=[];q.forEach(d=>all.push(d.data()));quiz(box,all);return}
   if(type==='zikr'){document.querySelectorAll('#word [data-x],#hWord [data-x]').forEach(o=>o.remove());
     q.forEach(d=>{const t=d.data().arabic||d.data().title,o=new Option(t);o.dataset.x=1;$('#word').add(o);const h=new Option(t,d.data().count||0);h.dataset.x=1;$('#hWord').add(h)});hRestore()}
@@ -770,14 +803,14 @@ const hx=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 function hl(orig,toks){const{o,ix}=nmap(orig),R=[];toks.forEach(t=>{if(!t)return;let p=o.indexOf(t);while(p>=0){R.push([ix[p],ix[p+t.length-1]+1]);p=o.indexOf(t,p+t.length)}});
   R.sort((a,b)=>a[0]-b[0]);const M=[];R.forEach(r=>{const l=M[M.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else M.push(r.slice())});
   let out='',pos=0;M.forEach(([a,b])=>{out+=hx(orig.slice(pos,a))+'<mark>'+hx(orig.slice(a,b))+'</mark>';pos=b});return out+hx(orig.slice(pos))}
-const SL={posts:'بابەت',sharh:'شەرحی کتێب',books:'کتێب',questions:'پرسیار',duas:'دوعا',zikr:'زیکر',notes:'تێبینی'};
+const SL={posts:'بابەت',sharh:'شەرحی کتێب',audio:'کتێبی دەنگی',books:'کتێب',questions:'پرسیار',duas:'دوعا',zikr:'زیکر',notes:'تێبینی'};
 let IDX=null,IDXT=0;
 async function sidx(){
   if(IDX&&Date.now()-IDXT<300000)return IDX;const out=[];
   await Promise.all(Object.keys(SL).map(async t=>{try{(await F.getDocs(F.collection(db,t))).forEach(d=>{const x=d.data(),ans=[1,2,3,4].map(i=>x['answer'+i]).filter(Boolean);
     const cor=+x.correct&&x['answer'+x.correct]?x['answer'+x.correct]:ans[0]||'';
     const meta=[x.category,x.author,x.teacher,x.source].filter(Boolean).join(' '),
-      text=[x.text,x.arabic,(x.lessons||'').split('\n').map(l=>l.replace(/\|.*$/,'')).join(' ')].filter(Boolean).join(' ');
+      text=[x.text,x.arabic,((x.lessons||'')+'\n'+(x.tracks||'')).split('\n').map(l=>l.replace(/\|.*$/,'')).join(' ')].filter(Boolean).join(' ');
     out.push({t,title:x.title||'',meta,text,ans:t==='questions'?cor:'',n:{title:nmap(x.title).o,meta:nmap(meta).o,text:nmap(text).o,ans:nmap(cor).o}})})}catch(e){}}));
   IDXT=Date.now();return IDX=out}
 async function doSearch(){
@@ -800,8 +833,8 @@ async function doSearch(){
     const a=ix[p]!==undefined?Math.max(0,ix[p]-50):0,sn=src.slice(a,a+170);
     const r=document.createElement('div');r.className='rs';
     r.innerHTML='<span class="chip">'+SL[d.t]+'</span><h3>'+hl(d.title,toks)+'</h3>'+(d.meta&&d.t!=='questions'?'<div class="note">'+hl(d.meta,toks)+'</div>':'')+(d.t==='questions'&&d.ans?'<p>وەڵام: '+hl(d.ans,toks)+'</p>':'')+(sn&&d.t!=='questions'?'<p>'+(a?'… ':'')+hl(sn,toks)+(src.length>a+170?' …':'')+'</p>':'');
-    r.onclick=()=>{const m={posts:'posts',sharh:'posts',books:'books',questions:'questions',duas:'dua',zikr:'zikr',notes:'notes'};go(m[d.t]);
-      if(d.t==='sharh'||d.t==='posts'){const b=document.querySelector('#pv [data-v='+(d.t==='sharh'?'sharh':'posts')+']');b&&b.click()}};
+    r.onclick=()=>{const m={posts:'posts',sharh:'posts',audio:'posts',books:'books',questions:'questions',duas:'dua',zikr:'zikr',notes:'notes'};go(m[d.t]);
+      if(['sharh','posts','audio'].includes(d.t)){const b=document.querySelector('#pv [data-v='+d.t+']');b&&b.click()}};
     box.append(r)})}
 let sdb;$('#sq').oninput=()=>{clearTimeout(sdb);sdb=setTimeout(doSearch,200)};
 $('#sq').onsearch=doSearch;doSearch();
