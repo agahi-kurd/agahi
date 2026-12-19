@@ -711,6 +711,17 @@ function body(type,x,add,c,adm){
     rows.forEach((r,k)=>r.b.onclick=()=>opn(k));
     return;
   }
+  if(type==='books'){
+    const d=document.createElement('details');d.className='fold';c.append(d);
+    const sm=document.createElement('summary');d.append(sm);
+    add('h3',x.title,'',sm);
+    if(x.author)add('div',x.author,'chip',sm);
+    const bd=document.createElement('div');bd.className='foldbody';d.append(bd);
+    if(x.category)add('div',x.category,'note',bd);
+    if(x.text)add('div',x.text,'pre',bd);
+    c._bookBody=bd;
+    return;
+  }
   const meta=[x.category,x.author].filter(Boolean).join(' · ');
   if(meta)add('div',meta,type==='posts'?'chip':'note');
   add('h3',x.title);
@@ -738,7 +749,9 @@ async function list(type,box,adminMode=false){
     const c=document.createElement('div');c.className='item';
     const add=(tag,t,cls,to)=>{const e=document.createElement(tag);e.textContent=t;if(cls)e.className=cls;(to||c).append(e);return e};
     body(type,x,add,c,adminMode);
-    const acts=document.createElement('div');acts.className='acts';c.append(acts);
+    const acts=document.createElement('div');acts.className='acts';
+    const actionHost=type==='books'&&!adminMode&&c._bookBody?c._bookBody:c;
+    actionHost.append(acts);
     if(/^https:\/\//.test(x.link)){const a=add('a','کردنەوەی کتێب','btn',acts);a.href=x.link;a.target='_blank';a.rel='noopener'}
     if(x.parts){
       let cache;
